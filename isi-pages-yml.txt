@@ -1,0 +1,192 @@
+content:
+  - name: isi
+    label: Isi Website
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: judul
+        label: "Judul"
+        type: string
+      - name: subjudul
+        label: "Subjudul"
+        type: string
+      - name: tombol
+        label: "Teks tombol ramalan"
+        type: string
+      - name: wa_nomor
+        label: "Nomor WA (awali 62, tanpa spasi)"
+        type: string
+      - name: wa_tampil
+        label: "Nomor WA yang ditampilkan"
+        type: string
+      - name: wa_tombol
+        label: "Teks tombol WA"
+        type: string
+      - name: wa_pesan
+        label: "Pesan otomatis WA"
+        type: string
+      - name: catatan
+        label: "Catatan bawah"
+        type: text
+      - name: zodiak
+        label: "Deskripsi zodiak"
+        type: object
+        fields:
+          - name: "Capricorn"
+            label: "Capricorn"
+            type: text
+          - name: "Aquarius"
+            label: "Aquarius"
+            type: text
+          - name: "Pisces"
+            label: "Pisces"
+            type: text
+          - name: "Aries"
+            label: "Aries"
+            type: text
+          - name: "Taurus"
+            label: "Taurus"
+            type: text
+          - name: "Gemini"
+            label: "Gemini"
+            type: text
+          - name: "Cancer"
+            label: "Cancer"
+            type: text
+          - name: "Leo"
+            label: "Leo"
+            type: text
+          - name: "Virgo"
+            label: "Virgo"
+            type: text
+          - name: "Libra"
+            label: "Libra"
+            type: text
+          - name: "Scorpio"
+            label: "Scorpio"
+            type: text
+          - name: "Sagittarius"
+            label: "Sagittarius"
+            type: text
+      - name: shio
+        label: "Deskripsi shio"
+        type: object
+        fields:
+          - name: "Monyet"
+            label: "Monyet"
+            type: text
+          - name: "Ayam"
+            label: "Ayam"
+            type: text
+          - name: "Anjing"
+            label: "Anjing"
+            type: text
+          - name: "Babi"
+            label: "Babi"
+            type: text
+          - name: "Tikus"
+            label: "Tikus"
+            type: text
+          - name: "Kerbau"
+            label: "Kerbau"
+            type: text
+          - name: "Macan"
+            label: "Macan"
+            type: text
+          - name: "Kelinci"
+            label: "Kelinci"
+            type: text
+          - name: "Naga"
+            label: "Naga"
+            type: text
+          - name: "Ular"
+            label: "Ular"
+            type: text
+          - name: "Kuda"
+            label: "Kuda"
+            type: text
+          - name: "Kambing"
+            label: "Kambing"
+            type: text
+      - name: angka
+        label: "Arti angka hidup"
+        type: object
+        fields:
+          - name: "angka_1"
+            label: "Angka 1"
+            type: text
+          - name: "angka_2"
+            label: "Angka 2"
+            type: text
+          - name: "angka_3"
+            label: "Angka 3"
+            type: text
+          - name: "angka_4"
+            label: "Angka 4"
+            type: text
+          - name: "angka_5"
+            label: "Angka 5"
+            type: text
+          - name: "angka_6"
+            label: "Angka 6"
+            type: text
+          - name: "angka_7"
+            label: "Angka 7"
+            type: text
+          - name: "angka_8"
+            label: "Angka 8"
+            type: text
+          - name: "angka_9"
+            label: "Angka 9"
+            type: text
+          - name: "angka_11"
+            label: "Angka 11"
+            type: text
+          - name: "angka_22"
+            label: "Angka 22"
+            type: text
+      - name: hari
+        label: "Watak hari"
+        type: object
+        fields:
+          - name: "Minggu"
+            label: "Minggu"
+            type: text
+          - name: "Senin"
+            label: "Senin"
+            type: text
+          - name: "Selasa"
+            label: "Selasa"
+            type: text
+          - name: "Rabu"
+            label: "Rabu"
+            type: text
+          - name: "Kamis"
+            label: "Kamis"
+            type: text
+          - name: "Jumat"
+            label: "Jumat"
+            type: text
+          - name: "Sabtu"
+            label: "Sabtu"
+            type: text
+      - name: pasaran
+        label: "Watak pasaran"
+        type: object
+        fields:
+          - name: "Legi"
+            label: "Legi"
+            type: text
+          - name: "Pahing"
+            label: "Pahing"
+            type: text
+          - name: "Pon"
+            label: "Pon"
+            type: text
+          - name: "Wage"
+            label: "Wage"
+            type: text
+          - name: "Kliwon"
+            label: "Kliwon"
+            type: text
