@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramalan Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1fb;--card:#ffffff;--ink:#2a1a40;--mute:#6b5a85;--accent:#7a3fd1;--gold:#a8741a;--line:#e1d5f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d26;--card:#21163a;--ink:#f1eafc;--mute:#b6a5d6;--accent:#b58cff;--gold:#e8c26a;--line:#3a2a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150d26;--card:#21163a;--ink:#f1eafc;--mute:#b6a5d6;--accent:#b58cff;--gold:#e8c26a;--line:#3a2a5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+h1{font-size:38px;line-height:1.1;text-align:center;margin-top:12px}
+.sub{text-align:center;color:var(--mute);margin:6px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:24px;color:var(--gold);margin-bottom:4px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;cursor:pointer;background:var(--accent);color:#fff;width:100%;margin-top:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wa{display:block;text-align:center;text-decoration:none;background:#1f9d55;color:#fff;font-weight:600;border-radius:10px;padding:13px;margin-top:10px}
+.big{font-size:20px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.row:first-of-type{border-top:0}.row span:last-child{text-align:right}
+.stars{color:var(--gold);letter-spacing:2px}
+.note{font-size:13px;color:var(--mute);text-align:center}
+#hasil{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Ramalan Lengkap</h1>
+<p class="sub">Zodiak, shio, weton, numerologi, dan garis tangan</p>
+
+<div class="card">
+<label for="nama">Nama</label><input id="nama" placeholder="Nama kamu" autocomplete="name">
+<label for="tgl">Tanggal lahir</label><input id="tgl" type="date">
+<label for="jam">Jam lahir (untuk rising sign, boleh dikosongkan)</label><input id="jam" type="time">
+<label for="kota">Kota lahir</label><select id="kota"></select>
+<label for="tgl2">Tanggal lahir pasangan (cek kecocokan, opsional)</label><input id="tgl2" type="date">
+<div class="note" style="text-align:left">Foto telapak terbuka dengan cahaya terang dan jari rapat. Tangan dominan (yang dipakai menulis) menunjukkan hidup yang kamu jalani sekarang. Tangan satunya menunjukkan bawaan lahir.</div>
+<label for="dom">Tangan dominan kamu</label>
+<select id="dom"><option value="kanan">Kanan</option><option value="kiri">Kiri</option></select>
+<label for="f1">Foto tangan dominan</label><input id="f1" type="file" accept="image/*"><div id="s1" class="note" style="text-align:left"></div>
+<label for="f2">Foto tangan satunya</label><input id="f2" type="file" accept="image/*"><div id="s2" class="note" style="text-align:left"></div>
+<details id="man"><summary>Foto tidak terbaca? Pilih garis manual</summary><div id="mm"></div></details>
+<button id="go" type="button">Lihat ramalan</button>
+<a class="wa" href="https://wa.me/6283877112867?text=Halo%2C%20saya%20mau%20konsultasi%20ramalan" target="_blank" rel="noopener">Konsultasi via WhatsApp 083877112867</a>
+</div>
+
+<div id="hasil"></div>
+<p class="note">Hiburan semata, bukan pegangan keputusan penting. Shio dihitung berdasarkan tahun Masehi, dengan perkiraan pergantian tahun di 5 Februari.</p>
+</main>
+<script>
+const Z=[["Capricorn",[12,22],[1,19],"Tanah","Disiplin, ambisius, sabar. Kamu membangun sesuatu pelan-pelan tapi kokoh."],
+["Aquarius",[1,20],[2,18],"Udara","Mandiri, unik, visioner. Ide-idemu sering selangkah di depan orang lain."],
+["Pisces",[2,19],[3,20],"Air","Peka, kreatif, penuh empati. Intuisimu tajam, jaga agar tidak mudah terserap emosi orang lain."],
+["Aries",[3,21],[4,19],"Api","Berani, energik, pemimpin alami. Kendalikan sifat tidak sabar."],
+["Taurus",[4,20],[5,20],"Tanah","Setia, tenang, menyukai kenyamanan. Keras kepala adalah sisi yang perlu dilunakkan."],
+["Gemini",[5,21],[6,20],"Udara","Cerdas, luwes, pandai bicara. Fokus akan membawamu jauh."],
+["Cancer",[6,21],[7,22],"Air","Penyayang, protektif, kuat secara emosional. Rumah dan keluarga adalah sumber tenagamu."],
+["Leo",[7,23],[8,22],"Api","Percaya diri, hangat, murah hati. Kamu bersinar saat dihargai."],
+["Virgo",[8,23],[9,22],"Tanah","Teliti, analitis, suka membantu. Jangan terlalu keras pada diri sendiri."],
+["Libra",[9,23],[10,22],"Udara","Adil, diplomatis, cinta keindahan. Belajarlah mengambil keputusan lebih cepat."],
+["Scorpio",[10,23],[11,21],"Air","Intens, gigih, misterius. Kesetiaanmu dalam, begitu pula kepekaanmu."],
+["Sagittarius",[11,22],[12,21],"Api","Optimis, petualang, jujur. Kebebasan adalah napasmu."]];
+const S=[["Monyet","Logam","Cerdik, lincah, pandai mencari solusi."],["Ayam","Logam","Rajin, teliti, percaya diri."],["Anjing","Tanah","Setia, jujur, pelindung orang terdekat."],["Babi","Air","Dermawan, tulus, menikmati hidup."],["Tikus","Air","Pintar membaca peluang, hemat, adaptif."],["Kerbau","Tanah","Pekerja keras, sabar, dapat diandalkan."],["Macan","Kayu","Berani, kharismatik, suka tantangan."],["Kelinci","Kayu","Lembut, diplomatis, estetis."],["Naga","Tanah","Karismatik, ambisius, penuh energi."],["Ular","Api","Bijak, intuitif, penuh strategi."],["Kuda","Api","Bebas, enerjik, suka bersosialisasi."],["Kambing","Tanah","Kreatif, lembut, penuh imajinasi."]];
+const N={1:"Pemimpin, mandiri, berani memulai.",2:"Penengah, peka, pandai bekerja sama.",3:"Ekspresif, kreatif, menghibur.",4:"Praktis, stabil, pekerja keras.",5:"Bebas, adaptif, suka perubahan.",6:"Pengasuh, bertanggung jawab, penuh kasih.",7:"Pemikir, spiritual, suka menyendiri.",8:"Ambisius, kuat dalam bisnis dan materi.",9:"Dermawan, idealis, jiwa kemanusiaan.",11:"Master number: intuitif dan inspiratif.",22:"Master number: pembangun besar, visi nyata."};
+const GH=["Vitalitas kuat dan stamina baik; hidupmu cenderung stabil dan panjang energi.","Kamu hemat tenaga dan cermat; jaga pola istirahat agar energi tetap terisi.","Banyak jalur peluang terbuka; kamu mungkin berpindah arah atau punya beberapa sumber rezeki.","Hidup penuh fase berbeda; perubahan besar menjadi titik tumbuhmu."];
+const GT=["Hangat dan terbuka dalam cinta, mudah mengungkapkan perasaan.","Rasional dan setia, memilih pasangan dengan pertimbangan matang.","Hatimu luas; kamu bisa punya banyak teman dekat dan perhatian besar."];
+const GK=["Berpikir logis dan fokus; cocok untuk analisis dan perencanaan.","Imajinatif dan intuitif; kuat di bidang seni dan ide kreatif.","Cepat memutuskan dan langsung bertindak; praktis dan to the point."];
+const D=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],P=["Legi","Pahing","Pon","Wage","Kliwon"],ND=[5,4,3,7,8,6,9],NP=[5,9,7,4,8];
+const warna=["Ungu","Emas","Biru","Hijau","Merah","Putih","Hitam","Oranye"];
+const $=id=>document.getElementById(id);
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function zod(m,d){for(const z of Z){const[a,b]=[z[1],z[2]];if(a[0]===12&&z[0]==="Capricorn"){if((m===12&&d>=22)||(m===1&&d<=19))return z}else if((m===a[0]&&d>=a[1])||(m===b[0]&&d<=b[1]))return z}return Z[0]}
+function lp(y,m,d){let s=String(y)+m+d,n=[...s].reduce((a,c)=>a+ +c,0);while(n>9&&n!==11&&n!==22){n=[...String(n)].reduce((a,c)=>a+ +c,0)}return n}
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+/*ASTRO-START*/
+const rad=Math.PI/180,nrm=x=>((x%360)+360)%360;
+const EP={sun:[0,0,0,0,282.9404,4.70935e-5,1,0.016709,-1.151e-9,356.047,0.9856002585],moon:[125.1228,-0.0529538083,5.1454,0,318.0634,0.1643573223,60.2666,0.0549,0,115.3654,13.0649929509],mer:[48.3313,3.24587e-5,7.0047,5e-8,29.1241,1.01444e-5,0.387098,0.205635,5.59e-10,168.6562,4.0923344368],ven:[76.6799,2.4659e-5,3.3946,2.75e-8,54.891,1.38374e-5,0.72333,0.006773,-1.302e-9,48.0052,1.6021302244],mar:[49.5574,2.11081e-5,1.8497,-1.78e-8,286.5016,2.92961e-5,1.523688,0.093405,2.516e-9,18.6021,0.5240207766]};
+function kep(o,d){const N=(o[0]+o[1]*d)*rad,i=(o[2]+o[3]*d)*rad,w=o[4]+o[5]*d,a=o[6],e=o[7]+o[8]*d,M=nrm(o[9]+o[10]*d);
+let E=M+e/rad*Math.sin(M*rad)*(1+e*Math.cos(M*rad));
+for(let k=0;k<6;k++)E-=(E-e/rad*Math.sin(E*rad)-M)/(1-e*Math.cos(E*rad));
+const xv=a*(Math.cos(E*rad)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E*rad),u=(Math.atan2(yv,xv)/rad+w)*rad,r=Math.hypot(xv,yv);
+return{x:r*(Math.cos(N)*Math.cos(u)-Math.sin(N)*Math.sin(u)*Math.cos(i)),y:r*(Math.sin(N)*Math.cos(u)+Math.cos(N)*Math.sin(u)*Math.cos(i))}}
+/*ASTRO-END*/
+const CITIES=[["Jakarta",-6.2,106.8,7],["Bandung",-6.9,107.6,7],["Semarang",-7,110.4,7],["Yogyakarta",-7.8,110.4,7],["Surabaya",-7.25,112.75,7],["Medan",3.6,98.7,7],["Palembang",-3,104.75,7],["Pontianak",0,109.3,7],["Denpasar",-8.65,115.2,8],["Makassar",-5.15,119.4,8],["Balikpapan",-1.27,116.8,8],["Manado",1.5,124.85,8],["Ambon",-3.7,128.2,9],["Jayapura",-2.55,140.7,9]];
+$("kota").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+const SG=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],PF=["Emosi: ","Kesan pertama: ","Cinta: ","Semangat: ","Cara berpikir: "];
+const SK=["spontan, cepat reda|tampak berani dan lugas|suka mengejar, tegas|kompetitif, berapi-api|cepat dan lugas","tenang, butuh rasa aman|tampak kalem dan tepercaya|setia, sensual, lambat percaya|gigih, tahan lama|pelan tapi mantap","berubah-ubah, ingin tahu|tampak ramah dan lincah|suka ngobrol, butuh variasi|banyak proyek sekaligus|cepat, serba ingin tahu","sangat peka, protektif|tampak lembut dan penyayang|penyayang, mudah terikat|bergerak demi keluarga|intuitif, kuat ingatan","hangat, butuh dihargai|tampak percaya diri dan menonjol|romantis, murah hati|percaya diri, dramatis|jelas dan penuh keyakinan","tertutup, banyak cemas|tampak rapi dan sopan|setia lewat perhatian kecil|teliti dan efisien|analitis dan detail","damai, hindari konflik|tampak anggun dan ramah|romantis, mencari keseimbangan|sopan, menghindari konflik|adil, menimbang semua sisi","dalam dan intens|tampak misterius dan tajam|total, setia, posesif|gigih dan strategis|tajam dan menyelidik","optimis, butuh bebas|tampak ceria dan terbuka|butuh kebebasan, jujur|petualang, bersemangat|luas dan filosofis","terkendali, serius|tampak dewasa dan tenang|serius, setia, lambat terbuka|disiplin dan ambisius|praktis dan terencana","mandiri, berjarak|tampak unik dan santai|teman dulu, butuh ruang|mengejar idealisme|orisinal dan tak biasa","sangat empatik, mudah larut|tampak lembut dan misterius|romantis, penuh pengorbanan|mengalir lewat intuisi|imajinatif dan intuitif"];
+const KEYS=["h","t","k","n","j","r"],LB={h:"Garis hidup",t:"Garis hati",k:"Garis kepala",n:"Garis nasib",j:"Garis jodoh",r:"Garis rezeki"};
+const OPT={h:["Panjang dan dalam","Pendek atau tipis","Bercabang di ujung","Putus-putus"],t:["Melengkung ke atas","Lurus","Bercabang"],k:["Panjang dan lurus","Melengkung ke bawah","Pendek"],n:["Lurus dan jelas","Samar atau putus-putus","Tidak terlihat"],j:["Satu garis jelas","Beberapa garis atau bercabang","Tidak terlihat"],r:["Jelas dan dalam","Tipis","Tidak terlihat"]};
+const GN=["Tujuan hidup jelas; kariermu stabil dan terarah.","Karier berliku; kamu sering berganti arah sebelum menemukan jalur.","Kamu mengandalkan kreativitas dan kebebasan, bukan jalur karier baku."],GJ=["Satu hubungan yang sangat berarti dan dalam.","Beberapa hubungan penting; hati berpindah sebelum mantap.","Pernikahan bukan fokus utama; kamu mengutamakan kemandirian."],GR=["Rezeki kuat; pandai menahan dan mengembangkan uang.","Rezeki naik turun; perlu disiplin menabung.","Rezeki datang lewat kerja keras dan relasi, bukan keberuntungan mendadak."];
+const TXT={h:GH,t:GT,k:GK,n:GN,j:GJ,r:GR};
+const IM=[208,127,215,205,125,213,202,122,210,129,217,206,127,214,203,124,212,131,218,208,128,215,205,125,213,202,121,209,130,217,206,127,215,203,123,211,131,218,207,128,216,205,125,213,202,220,209,129,217,206,127,215,204,123,210,131,219,207,128,216,205,124,212,201,122,209,129,218,207,126,214,203,123,210,131,219,208,128,216,205,125,212,201,122,210,129,217,206];
+const shy=(y,m,d)=>m*100+d<(IM[y-1940]||205)?y-1:y,ELM=["Kayu","Api","Tanah","Logam","Air"];
+function wt(y,m,d){const dt=Date.UTC(y,m-1,d),days=Math.round((dt-Date.UTC(1945,7,17))/864e5);return{hi:new Date(dt).getUTCDay(),pi:((days%5)+5)%5,get n(){return ND[this.hi]+NP[this.pi]}}}
+const PJ=["Pesthi","Pegat","Ratu","Jodoh","Topo","Tinari","Padu","Sujanan"],MJ=["rukun, damai, sentosa","rawan perpisahan, banyak ujian","dihormati dan disegani","cocok dan langgeng","awal susah, akhir bahagia","bahagia dan rezeki lancar","sering adu pendapat, bisa dikelola","rawan godaan pihak ketiga"];
+const WH=["berwibawa, ingin dihormati","tenang, perasa, sabar","berani, tegas, cepat marah","bijak, pandai bicara, luwes","dermawan, bijaksana, pemimpin","lembut, menawan, pandai bergaul","tabah, pekerja keras, tertutup"],WP=["murah hati, ramah, mudah dekat","ambisius, tegas, mandiri","pekerja keras, tertutup, tekun","teguh, setia, keras kepala","spiritual, karismatik, intuitif"];
+const LH=[["Tikus","Kerbau"],["Macan","Babi"],["Kelinci","Anjing"],["Naga","Ayam"],["Ular","Monyet"],["Kuda","Kambing"]],CH=[["Tikus","Kuda"],["Kerbau","Kambing"],["Macan","Monyet"],["Kelinci","Ayam"],["Naga","Anjing"],["Ular","Babi"]],SH=[["Monyet","Tikus","Naga"],["Ular","Ayam","Kerbau"],["Babi","Kelinci","Kambing"],["Macan","Kuda","Anjing"]];
+const has=(L,a,b)=>L.some(q=>q.includes(a)&&q.includes(b));
+const rel=(a,b)=>a===b?"Shio sama: saling paham, kadang sama keras":has(LH,a,b)?"Harmoni (liu he): saling melengkapi":SH.some(g=>g.includes(a)&&g.includes(b))?"Segitiga harmoni (san he): sangat cocok":has(CH,a,b)?"Bentrok (chong): beda pandangan, perlu mengalah":"Netral";
+const MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],TH=[["Hemat dan jaga emosi","Tunda keputusan besar","Rawat kesehatan"],["Stabil, fokus rutinitas","Rapikan rencana dan keuangan","Jaga hubungan lama"],["Peluang karier terbuka","Hubungan menghangat","Rezeki mengalir, berani mulai"]];
+function render(){
+const nama=$("nama").value.trim()||"Sahabat",v=$("tgl").value;
+if(!v){alert("Isi tanggal lahir dulu.");return}
+if(!(window.palmOK1&&window.palmOK2)&&!$("man").open){alert("Upload foto kedua telapak tangan dulu.");return}
+const[y,m,d]=v.split("-").map(Number);
+const z=zod(m,d);
+const sy=shy(y,m,d),sh=S[sy%12];
+const dt=Date.UTC(y,m-1,d),days=Math.round((dt-Date.UTC(1945,7,17))/864e5),pi=((days%5)+5)%5,hi=new Date(dt).getUTCDay(),neptu=ND[hi]+NP[pi];
+const n=lp(y,m,d);
+const now=new Date(),today=now.toISOString().slice(0,10),r=rng(nama+v+today);
+const k=()=>1+Math.floor(r()*5);
+const rd=q=>KEYS.map(c=>TXT[c][+$("g"+q+c).value]);
+const A=rd(1),B=rd(2),dom=$("dom").value,nd=dom==="kanan"?"kiri":"kanan";
+const diff=KEYS.map(c=>$("g1"+c).value===$("g2"+c).value),same=diff.filter(Boolean).length;
+const cmp=same>=5?"Kedua tanganmu hampir sama: hidupmu selaras dengan bawaan lahir.":same>=3?"Sebagian besar sama, beberapa area berubah: kamu berkembang dari bawaan lahir.":"Banyak perbedaan: hidupmu sudah jauh berubah dari bawaan lahir, tanda kamu menempuh jalan pilihanmu sendiri.";
+const pc=a=>KEYS.map((c,i)=>`<p><b>${LB[c]}:</b> ${a[i]}</p>`).join("");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const tier=neptu>=14?"Neptu tinggi: berwibawa, rezeki mengalir bila gigih.":neptu>=11?"Neptu sedang: seimbang, hasil sebanding usaha.":"Neptu rendah: rendah hati, tekun, sering dibantu orang sekitar.";
+const lst=g=>{const o=[];for(let h=0;h<7;h++)for(let q=0;q<5;q++)if(g.includes((ND[h]+NP[q]+neptu)%8))o.push(D[h]+" "+P[q]);return o.join(", ")||"-"};
+const[,clat,clon,ctz]=CITIES[+$("kota").value],jm=$("jam").value,hasT=!!jm,[hh,mi]=(jm||"12:00").split(":").map(Number);
+const ut=Date.UTC(y,m-1,d,hh,mi)-ctz*36e5,jd=ut/864e5+2440587.5,dd=jd-2451543.5;
+const SUN=kep(EP.sun,dd),gl=o=>{const q=kep(o,dd);return nrm(Math.atan2(q.y+SUN.y,q.x+SUN.x)/rad)};
+const MO=kep(EP.moon,dd),sn=Math.sin,Ms=nrm(356.047+0.9856002585*dd)*rad,Mm=nrm(115.3654+13.0649929509*dd)*rad,Dm=nrm(115.3654+13.0649929509*dd+318.0634+0.1643573223*dd+125.1228-0.0529538083*dd-356.047-0.9856002585*dd-282.9404-4.70935e-5*dd)*rad;
+const moonL=nrm(Math.atan2(MO.y,MO.x)/rad-1.274*sn(Mm-2*Dm)+0.658*sn(2*Dm)-0.186*sn(Ms)-0.059*sn(2*Mm-2*Dm)-0.057*sn(Mm-2*Dm+Ms)+0.053*sn(Mm+2*Dm)+0.046*sn(2*Dm-Ms)+0.041*sn(Mm-Ms)-0.035*sn(Dm)-0.031*sn(Mm+Ms));
+const th=nrm(280.46061837+360.98564736629*(jd-2451545)+clon)*rad,ep=(23.4393-3.563e-7*dd)*rad,asc=nrm(Math.atan2(Math.cos(th),-(sn(th)*Math.cos(ep)+Math.tan(clat*rad)*sn(ep)))/rad);
+const ar=(lb,l,i)=>{const g=Math.floor(l/30);return `<div class="row"><span>${lb}</span><span>${SG[g]} ${Math.floor(l%30)}°</span></div><div class="note" style="text-align:left">${PF[i]}${SK[g].split("|")[i]}</div>`};
+const astroHTML=`<div class="card"><h2>Peta bintang</h2><div class="row"><span>Matahari</span><span>${z[0]}</span></div>${ar("Bulan",moonL,0)}${hasT?ar("Rising",asc,1):'<div class="note" style="text-align:left">Isi jam lahir untuk melihat Rising.</div>'}${ar("Merkurius",gl(EP.mer),4)}${ar("Venus",gl(EP.ven),2)}${ar("Mars",gl(EP.mar),3)}<div class="note" style="text-align:left">Dihitung dengan rumus astronomi perkiraan (akurasi sekitar 1 derajat; Bulan tanpa jam lahir dihitung jam 12 siang). Bisa meleset di batas pergantian tanda.</div></div>`;
+let compatHTML="";const v2=$("tgl2").value;
+if(v2){const[y2,m2,d2]=v2.split("-").map(Number),z2=zod(m2,d2),s2=S[shy(y2,m2,d2)%12],w2=wt(y2,m2,d2),pj=(neptu+w2.n)%8,ea=z[3],eb=z2[3],ok=(a,b)=>(["Api","Udara"].includes(a)&&["Api","Udara"].includes(b))||(["Tanah","Air"].includes(a)&&["Tanah","Air"].includes(b));
+compatHTML=`<div class="card"><h2>Kecocokan pasangan</h2><div class="row"><span>Zodiak ${z[0]} + ${z2[0]}</span><span>${ea===eb?"Unsur sama, sangat selaras":ok(ea,eb)?"Saling menguatkan":"Butuh banyak penyesuaian"}</span></div><div class="row"><span>Shio ${sh[0]} + ${s2[0]}</span><span>${rel(sh[0],s2[0])}</span></div><div class="row"><span>Weton ${D[hi]} ${P[pi]} + ${D[w2.hi]} ${P[w2.pi]}</span><span>${PJ[pj]}: ${MJ[pj]}</span></div></div>`}
+const r7=rng(nama+v+"2027"),lv=(has(CH,sh[0],"Kambing")||sh[0]==="Kambing")?-1:(has(LH,sh[0],"Kambing")||SH.some(g=>g.includes(sh[0])&&g.includes("Kambing")))?1:0;
+const y27HTML=`<div class="card"><h2>Ramalan 2027: tahun Kambing Api</h2><div class="note" style="text-align:left">Imlek 6 Februari 2027. Shio ${sh[0]}: ${rel(sh[0],"Kambing")}.</div>${MN.map(mn=>{const st=Math.max(1,Math.min(5,Math.round(1.5+r7()*3.5+lv))),t=TH[st<=2?0:st<=3?1:2];return `<div class="row"><span>${mn}</span><span><span class="stars">${stars(st)}</span><br>${t[Math.floor(r7()*3)]}</span></div>`}).join("")}</div>`;
+$("hasil").innerHTML=`
+<div class="card"><h2>Halo, ${esc(nama)}</h2><div>Lahir ${D[hi]} ${P[pi]}, ${d}/${m}/${y}</div></div>
+<div class="card"><h2>Zodiak: ${z[0]}</h2><div class="note" style="text-align:left">Unsur ${z[3]}</div><p>${z[4]}</p></div>
+<div class="card"><h2>Shio: ${sh[0]}</h2><div class="note" style="text-align:left">Tahun ${sy}: ${sh[0]} ${ELM[((sy-4)%10)>>1]}, elemen bawaan ${sh[1]}</div><p>${sh[2]}</p></div>
+<div class="card"><h2>Weton: ${D[hi]} ${P[pi]}</h2><p>Neptu ${neptu} (hari ${ND[hi]} + pasaran ${NP[pi]}). ${tier}</p><p><b>Hari ${D[hi]}:</b> ${WH[hi]}</p><p><b>Pasaran ${P[pi]}:</b> ${WP[pi]}</p></div>
+<div class="card"><h2>Weton cocok dan dilarang</h2><p><b>Cocok</b> (Pesthi, Ratu, Jodoh, Tinari):<br>${lst([0,2,3,5])}</p><p><b>Perlu penyesuaian</b> (Topo, Padu, Sujanan):<br>${lst([4,6,7])}</p><p><b>Dilarang</b> (Pegat):<br>${lst([1])}</p><div class="note" style="text-align:left">Hitungan primbon: jumlah neptu dua orang dibagi 8, sisanya menentukan hasil.</div></div>
+${astroHTML}
+<div class="card"><h2>Angka hidup: ${n}</h2><p>${N[n]}</p></div>
+<div class="card"><h2>Tangan ${dom} (dominan)</h2><div class="note" style="text-align:left">Hidup yang kamu jalani dan bentuk sekarang</div>${pc(A)}</div>
+<div class="card"><h2>Tangan ${nd} (bawaan)</h2><div class="note" style="text-align:left">Potensi dan karakter sejak lahir</div>${pc(B)}</div>
+<div class="card"><h2>Perbandingan kedua tangan</h2>${diff.map((x,i)=>`<div class="row"><span>${LB[KEYS[i]]}</span><span>${x?"Sama":"Berubah"}</span></div>`).join("")}<p>${cmp}</p></div>
+${compatHTML}${y27HTML}<div class="card"><h2>Ramalan hari ini</h2>
+<div class="row"><span>Cinta</span><span class="stars">${stars(k())}</span></div>
+<div class="row"><span>Karier</span><span class="stars">${stars(k())}</span></div>
+<div class="row"><span>Keuangan</span><span class="stars">${stars(k())}</span></div>
+<div class="row"><span>Kesehatan</span><span class="stars">${stars(k())}</span></div>
+<div class="row"><span>Angka hoki</span><span class="big">${1+Math.floor(r()*9)}, ${10+Math.floor(r()*80)}</span></div>
+<div class="row"><span>Warna keberuntungan</span><span class="big">${warna[Math.floor(r()*warna.length)]}</span></div></div>
+<a class="wa" href="https://wa.me/6283877112867?text=${encodeURIComponent("Halo, saya "+nama+" (lahir "+v+", "+z[0]+", shio "+sh[0]+"). Mau konsultasi ramalan lengkap.")}" target="_blank" rel="noopener">Kirim hasil ke WhatsApp 083877112867</a>`;
+$("hasil").style.display="block";$("hasil").scrollIntoView({behavior:"smooth"});
+}
+$("go").addEventListener("click",render);
+$("mm").innerHTML=[1,2].map(n=>`<b>${n===1?"Tangan dominan":"Tangan satunya"}</b>`+KEYS.map(c=>`<label for="g${n}${c}">${LB[c]}</label><select id="g${n}${c}">${OPT[c].map((o,i)=>`<option value="${i}">${o}</option>`).join("")}</select>`).join("")).join("");
+function setup(q){
+$("f"+q).addEventListener("change",async e=>{
+const f=e.target.files[0],st=$("s"+q);if(!f)return;
+st.textContent="Membaca garis tangan...";window["palmOK"+q]=false;
+try{
+const sample=window.claude&&await claude.use("sample");
+if(!sample){st.textContent="Baca foto tidak tersedia di sini. Pilih garis manual.";$("man").open=true;return}
+const lim=await sample.limits();
+if(!lim||!lim.images){st.textContent="Baca foto belum aktif. Pilih garis manual.";$("man").open=true;return}
+const p="Ini foto telapak tangan. Balas HANYA JSON: {\"ok\":true/false,\"hidup\":0-3,\"hati\":0-2,\"kepala\":0-2,\"nasib\":0-2,\"jodoh\":0-2,\"rezeki\":0-2}. ok=false jika bukan telapak tangan atau garis tidak terlihat. hidup: 0 panjang dan dalam, 1 pendek atau tipis, 2 bercabang di ujung, 3 putus-putus. hati: 0 melengkung ke atas, 1 lurus, 2 bercabang. kepala: 0 panjang dan lurus, 1 melengkung ke bawah, 2 pendek. nasib (garis vertikal di tengah telapak): 0 lurus dan jelas, 1 samar atau putus-putus, 2 tidak terlihat. jodoh (garis horizontal pendek di tepi bawah kelingking): 0 satu garis jelas, 1 beberapa garis atau bercabang, 2 tidak terlihat. rezeki (garis vertikal di bawah jari manis): 0 jelas dan dalam, 1 tipis, 2 tidak terlihat.";
+const r=await sample.json(p,{images:[f],modelTier:"quick"});
+if(!r||!r.ok){st.textContent="Garis tidak terbaca jelas. Foto ulang dengan cahaya terang, atau pilih manual.";$("man").open=true;return}
+const mp={h:"hidup",t:"hati",k:"kepala",n:"nasib",j:"jodoh",r:"rezeki"};KEYS.forEach(c=>{$("g"+q+c).value=Math.max(0,Math.min(OPT[c].length-1,+r[mp[c]]||0))});
+window["palmOK"+q]=true;st.textContent="Garis terbaca. Hasil bisa diubah di pilihan manual.";
+}catch(err){st.textContent="Gagal membaca foto. Pilih garis manual.";$("man").open=true}
+});}
+setup(1);setup(2);
+</script>
+</body>
+</html>
