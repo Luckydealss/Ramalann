@@ -6,54 +6,56 @@
 <title>Ramalan Lengkap</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1fb;--card:#ffffff;--ink:#2a1a40;--mute:#6b5a85;--accent:#7a3fd1;--gold:#a8741a;--line:#e1d5f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d26;--card:#21163a;--ink:#f1eafc;--mute:#b6a5d6;--accent:#b58cff;--gold:#e8c26a;--line:#3a2a5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#150d26;--card:#21163a;--ink:#f1eafc;--mute:#b6a5d6;--accent:#b58cff;--gold:#e8c26a;--line:#3a2a5c;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0e0a14;--card:#17111f;--field:#100b17;--ink:#f3ead9;--mute:#b3a692;--gold:#d4af6a;--gold2:#f1d9a0;--line:rgba(212,175,106,.28);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
-h1{font-size:38px;line-height:1.1;text-align:center;margin-top:12px}
-.sub{text-align:center;color:var(--mute);margin:6px 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-h2{font-size:24px;color:var(--gold);margin-bottom:4px}
-label{display:block;font-weight:600;margin:10px 0 4px}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;cursor:pointer;background:var(--accent);color:#fff;width:100%;margin-top:14px}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wa{display:block;text-align:center;text-decoration:none;background:#1f9d55;color:#fff;font-weight:600;border-radius:10px;padding:13px;margin-top:10px}
-.big{font-size:20px;font-weight:700}
-.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#35204a 0,transparent 60%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.7 Nunito,system-ui,sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:44px 16px 56px}
+h1,h2,summary{font-family:"Cormorant Garamond",Georgia,serif}
+h1,h2{margin:0}
+h1{font-size:46px;font-weight:500;line-height:1.1;text-align:center;color:var(--gold2);letter-spacing:.02em}
+h1::after{content:"✦";display:block;font-size:14px;color:var(--gold);margin:14px auto 0;width:180px;background:linear-gradient(var(--line),var(--line)) left/70px 1px no-repeat,linear-gradient(var(--line),var(--line)) right/70px 1px no-repeat}
+.sub{text-align:center;color:var(--mute);margin:10px 0 32px}
+.card{background:var(--card);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-7px;border-radius:4px;padding:28px 24px;margin-bottom:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+h2{font-size:27px;font-weight:700;color:var(--gold2);margin-bottom:8px}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 5px}
+input,select{width:100%;min-height:46px;padding:10px 12px;border-radius:3px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+summary{cursor:pointer;font-size:22px;font-weight:700;color:var(--gold2)}
+button,.wa{display:block;width:100%;font:inherit;font-weight:600;border-radius:3px;padding:14px 16px;text-align:center;text-decoration:none;cursor:pointer}
+button{border:0;margin-top:24px;background:linear-gradient(135deg,#b8904c,#f1d9a0 50%,#b8904c);color:#1b1207}
+.wa{margin-top:12px;border:1px solid var(--gold);color:var(--gold2)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.big{font-size:20px;font-weight:700;color:var(--gold2)}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}
 .row:first-of-type{border-top:0}.row span:last-child{text-align:right}
-.stars{color:var(--gold);letter-spacing:2px}
+.stars{color:var(--gold);letter-spacing:3px}
+b{color:var(--gold2)}
 .note{font-size:13px;color:var(--mute);text-align:center}
 #hasil{display:none}
 </style>
 </head>
 <body>
 <main>
-<h1>Ramalan Lengkap</h1>
-<p class="sub">Zodiak, shio, weton, numerologi, dan garis tangan</p>
+<h1 id="judul">Ramalan Lengkap</h1>
+<p class="sub" id="subjudul">Zodiak, shio, weton, numerologi, dan garis tangan</p>
 
 <div class="card">
 <label for="nama">Nama</label><input id="nama" placeholder="Nama kamu" autocomplete="name">
 <label for="tgl">Tanggal lahir</label><input id="tgl" type="date">
 <label for="jam">Jam lahir (untuk rising sign, boleh dikosongkan)</label><input id="jam" type="time">
 <label for="kota">Kota lahir</label><select id="kota"></select>
+<label for="nama2">Nama pasangan (opsional)</label><input id="nama2" placeholder="Nama pasangan">
 <label for="tgl2">Tanggal lahir pasangan (cek kecocokan, opsional)</label><input id="tgl2" type="date">
-<div class="note" style="text-align:left">Foto telapak terbuka dengan cahaya terang dan jari rapat. Tangan dominan (yang dipakai menulis) menunjukkan hidup yang kamu jalani sekarang. Tangan satunya menunjukkan bawaan lahir.</div>
+<p class="note" style="text-align:left;margin:20px 0 0">Lihat telapak tanganmu, lalu pilih bentuk garis yang paling mirip. Tangan dominan menunjukkan hidup yang kamu jalani, tangan satunya menunjukkan bawaan lahir.</p>
 <label for="dom">Tangan dominan kamu</label>
 <select id="dom"><option value="kanan">Kanan</option><option value="kiri">Kiri</option></select>
-<label for="f1">Foto tangan dominan</label><input id="f1" type="file" accept="image/*"><div id="s1" class="note" style="text-align:left"></div>
-<label for="f2">Foto tangan satunya</label><input id="f2" type="file" accept="image/*"><div id="s2" class="note" style="text-align:left"></div>
-<details id="man"><summary>Foto tidak terbaca? Pilih garis manual</summary><div id="mm"></div></details>
+<div id="mm"></div>
 <button id="go" type="button">Lihat ramalan</button>
-<a class="wa" href="https://wa.me/6283877112867?text=Halo%2C%20saya%20mau%20konsultasi%20ramalan" target="_blank" rel="noopener">Konsultasi via WhatsApp 083877112867</a>
+<a class="wa" id="waAtas" href="https://wa.me/6283877112867?text=Halo%2C%20saya%20mau%20konsultasi%20ramalan" target="_blank" rel="noopener">Konsultasi via WhatsApp 083877112867</a>
 </div>
 
 <div id="hasil"></div>
-<p class="note">Hiburan semata, bukan pegangan keputusan penting. Shio dihitung berdasarkan tahun Masehi, dengan perkiraan pergantian tahun di 5 Februari.</p>
+<p class="note" id="catatan">Hiburan semata, bukan pegangan keputusan penting. Shio dihitung berdasarkan tahun Masehi, dengan perkiraan pergantian tahun di 5 Februari.</p>
 </main>
 <script>
 const Z=[["Capricorn",[12,22],[1,19],"Tanah","Disiplin, ambisius, sabar. Kamu membangun sesuatu pelan-pelan tapi kokoh."],
@@ -109,7 +111,7 @@ const MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","Se
 function render(){
 const nama=$("nama").value.trim()||"Sahabat",v=$("tgl").value;
 if(!v){alert("Isi tanggal lahir dulu.");return}
-if(!(window.palmOK1&&window.palmOK2)&&!$("man").open){alert("Upload foto kedua telapak tangan dulu.");return}
+if([...document.querySelectorAll("#mm select")].some(s=>s.value==="")){document.querySelectorAll("#mm details").forEach(x=>x.open=true);alert("Pilih semua garis di kedua tangan dulu.");return}
 const[y,m,d]=v.split("-").map(Number);
 const z=zod(m,d);
 const sy=shy(y,m,d),sh=S[sy%12];
@@ -134,8 +136,9 @@ const th=nrm(280.46061837+360.98564736629*(jd-2451545)+clon)*rad,ep=(23.4393-3.5
 const ar=(lb,l,i)=>{const g=Math.floor(l/30);return `<div class="row"><span>${lb}</span><span>${SG[g]} ${Math.floor(l%30)}°</span></div><div class="note" style="text-align:left">${PF[i]}${SK[g].split("|")[i]}</div>`};
 const astroHTML=`<div class="card"><h2>Peta bintang</h2><div class="row"><span>Matahari</span><span>${z[0]}</span></div>${ar("Bulan",moonL,0)}${hasT?ar("Rising",asc,1):'<div class="note" style="text-align:left">Isi jam lahir untuk melihat Rising.</div>'}${ar("Merkurius",gl(EP.mer),4)}${ar("Venus",gl(EP.ven),2)}${ar("Mars",gl(EP.mar),3)}<div class="note" style="text-align:left">Dihitung dengan rumus astronomi perkiraan (akurasi sekitar 1 derajat; Bulan tanpa jam lahir dihitung jam 12 siang). Bisa meleset di batas pergantian tanda.</div></div>`;
 let compatHTML="";const v2=$("tgl2").value;
+if(!v2&&$("nama2").value.trim())compatHTML=`<div class="card"><h2>Kecocokan pasangan</h2><p>Isi tanggal lahir pasangan untuk melihat kecocokan dengan ${esc($("nama2").value.trim())}.</p></div>`;
 if(v2){const[y2,m2,d2]=v2.split("-").map(Number),z2=zod(m2,d2),s2=S[shy(y2,m2,d2)%12],w2=wt(y2,m2,d2),pj=(neptu+w2.n)%8,ea=z[3],eb=z2[3],ok=(a,b)=>(["Api","Udara"].includes(a)&&["Api","Udara"].includes(b))||(["Tanah","Air"].includes(a)&&["Tanah","Air"].includes(b));
-compatHTML=`<div class="card"><h2>Kecocokan pasangan</h2><div class="row"><span>Zodiak ${z[0]} + ${z2[0]}</span><span>${ea===eb?"Unsur sama, sangat selaras":ok(ea,eb)?"Saling menguatkan":"Butuh banyak penyesuaian"}</span></div><div class="row"><span>Shio ${sh[0]} + ${s2[0]}</span><span>${rel(sh[0],s2[0])}</span></div><div class="row"><span>Weton ${D[hi]} ${P[pi]} + ${D[w2.hi]} ${P[w2.pi]}</span><span>${PJ[pj]}: ${MJ[pj]}</span></div></div>`}
+compatHTML=`<div class="card"><h2>Kecocokan ${esc(nama)} &amp; ${esc($("nama2").value.trim()||"Pasangan")}</h2><div class="row"><span>Zodiak ${z[0]} + ${z2[0]}</span><span>${ea===eb?"Unsur sama, sangat selaras":ok(ea,eb)?"Saling menguatkan":"Butuh banyak penyesuaian"}</span></div><div class="row"><span>Shio ${sh[0]} + ${s2[0]}</span><span>${rel(sh[0],s2[0])}</span></div><div class="row"><span>Weton ${D[hi]} ${P[pi]} + ${D[w2.hi]} ${P[w2.pi]}</span><span>${PJ[pj]}: ${MJ[pj]}</span></div></div>`}
 const r7=rng(nama+v+"2027"),lv=(has(CH,sh[0],"Kambing")||sh[0]==="Kambing")?-1:(has(LH,sh[0],"Kambing")||SH.some(g=>g.includes(sh[0])&&g.includes("Kambing")))?1:0;
 const y27HTML=`<div class="card"><h2>Ramalan 2027: tahun Kambing Api</h2><div class="note" style="text-align:left">Imlek 6 Februari 2027. Shio ${sh[0]}: ${rel(sh[0],"Kambing")}.</div>${MN.map(mn=>{const st=Math.max(1,Math.min(5,Math.round(1.5+r7()*3.5+lv))),t=TH[st<=2?0:st<=3?1:2];return `<div class="row"><span>${mn}</span><span><span class="stars">${stars(st)}</span><br>${t[Math.floor(r7()*3)]}</span></div>`}).join("")}</div>`;
 $("hasil").innerHTML=`
@@ -156,28 +159,33 @@ ${compatHTML}${y27HTML}<div class="card"><h2>Ramalan hari ini</h2>
 <div class="row"><span>Kesehatan</span><span class="stars">${stars(k())}</span></div>
 <div class="row"><span>Angka hoki</span><span class="big">${1+Math.floor(r()*9)}, ${10+Math.floor(r()*80)}</span></div>
 <div class="row"><span>Warna keberuntungan</span><span class="big">${warna[Math.floor(r()*warna.length)]}</span></div></div>
-<a class="wa" href="https://wa.me/6283877112867?text=${encodeURIComponent("Halo, saya "+nama+" (lahir "+v+", "+z[0]+", shio "+sh[0]+"). Mau konsultasi ramalan lengkap.")}" target="_blank" rel="noopener">Kirim hasil ke WhatsApp 083877112867</a>`;
+<a class="wa" href="https://wa.me/${WA.nomor}?text=${encodeURIComponent("Halo, saya "+nama+" (lahir "+v+", "+z[0]+", shio "+sh[0]+"). Mau konsultasi ramalan lengkap.")}" target="_blank" rel="noopener">Kirim hasil ke WhatsApp ${WA.tampil}</a>`;
 $("hasil").style.display="block";$("hasil").scrollIntoView({behavior:"smooth"});
 }
 $("go").addEventListener("click",render);
-$("mm").innerHTML=[1,2].map(n=>`<b>${n===1?"Tangan dominan":"Tangan satunya"}</b>`+KEYS.map(c=>`<label for="g${n}${c}">${LB[c]}</label><select id="g${n}${c}">${OPT[c].map((o,i)=>`<option value="${i}">${o}</option>`).join("")}</select>`).join("")).join("");
-function setup(q){
-$("f"+q).addEventListener("change",async e=>{
-const f=e.target.files[0],st=$("s"+q);if(!f)return;
-st.textContent="Membaca garis tangan...";window["palmOK"+q]=false;
+$("mm").innerHTML=[1,2].map(n=>`<details${n===1?" open":""}><summary>${n===1?"Tangan dominan":"Tangan satunya"}</summary>`+KEYS.map(c=>`<label for="g${n}${c}">${LB[c]}</label><select id="g${n}${c}"><option value="">Pilih bentuk garis</option>${OPT[c].map((o,i)=>`<option value="${i}">${o}</option>`).join("")}</select>`).join("")+"</details>").join("");
+const WA={nomor:"6283877112867",tampil:"083877112867"};
+async function muatKonten(){
 try{
-const sample=window.claude&&await claude.use("sample");
-if(!sample){st.textContent="Baca foto tidak tersedia di sini. Pilih garis manual.";$("man").open=true;return}
-const lim=await sample.limits();
-if(!lim||!lim.images){st.textContent="Baca foto belum aktif. Pilih garis manual.";$("man").open=true;return}
-const p="Ini foto telapak tangan. Balas HANYA JSON: {\"ok\":true/false,\"hidup\":0-3,\"hati\":0-2,\"kepala\":0-2,\"nasib\":0-2,\"jodoh\":0-2,\"rezeki\":0-2}. ok=false jika bukan telapak tangan atau garis tidak terlihat. hidup: 0 panjang dan dalam, 1 pendek atau tipis, 2 bercabang di ujung, 3 putus-putus. hati: 0 melengkung ke atas, 1 lurus, 2 bercabang. kepala: 0 panjang dan lurus, 1 melengkung ke bawah, 2 pendek. nasib (garis vertikal di tengah telapak): 0 lurus dan jelas, 1 samar atau putus-putus, 2 tidak terlihat. jodoh (garis horizontal pendek di tepi bawah kelingking): 0 satu garis jelas, 1 beberapa garis atau bercabang, 2 tidak terlihat. rezeki (garis vertikal di bawah jari manis): 0 jelas dan dalam, 1 tipis, 2 tidak terlihat.";
-const r=await sample.json(p,{images:[f],modelTier:"quick"});
-if(!r||!r.ok){st.textContent="Garis tidak terbaca jelas. Foto ulang dengan cahaya terang, atau pilih manual.";$("man").open=true;return}
-const mp={h:"hidup",t:"hati",k:"kepala",n:"nasib",j:"jodoh",r:"rezeki"};KEYS.forEach(c=>{$("g"+q+c).value=Math.max(0,Math.min(OPT[c].length-1,+r[mp[c]]||0))});
-window["palmOK"+q]=true;st.textContent="Garis terbaca. Hasil bisa diubah di pilihan manual.";
-}catch(err){st.textContent="Gagal membaca foto. Pilih garis manual.";$("man").open=true}
-});}
-setup(1);setup(2);
+const res=await fetch("content.json",{cache:"no-store"});
+if(!res.ok)return;
+const c=await res.json();
+const aman=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+const teks=(id,v)=>{if(v)$(id).textContent=v};
+teks("judul",c.judul);teks("subjudul",c.subjudul);teks("go",c.tombol);teks("catatan",c.catatan);
+if(c.judul)document.title=c.judul;
+if(c.wa_nomor)WA.nomor=String(c.wa_nomor).replace(/\D/g,"");
+if(c.wa_tampil)WA.tampil=aman(c.wa_tampil);
+$("waAtas").href="https://wa.me/"+WA.nomor+"?text="+encodeURIComponent(c.wa_pesan||"Halo, saya mau konsultasi ramalan");
+$("waAtas").textContent=(c.wa_tombol||"Konsultasi via WhatsApp")+" "+(c.wa_tampil||"083877112867");
+Z.forEach(z=>{const v=c.zodiak?.[z[0]];if(v)z[4]=aman(v)});
+S.forEach(s=>{const v=c.shio?.[s[0]];if(v)s[2]=aman(v)});
+Object.keys(N).forEach(k=>{const v=c.angka?.["angka_"+k];if(v)N[k]=aman(v)});
+D.forEach((n,i)=>{const v=c.hari?.[n];if(v)WH[i]=aman(v)});
+P.forEach((n,i)=>{const v=c.pasaran?.[n];if(v)WP[i]=aman(v)});
+}catch(e){console.warn("content.json tidak terbaca, pakai teks bawaan",e)}
+}
+muatKonten();
 </script>
 </body>
 </html>

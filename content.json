@@ -1,0 +1,67 @@
+{
+  "judul": "Ramalan Lengkap",
+  "subjudul": "Zodiak, shio, weton, numerologi, dan garis tangan",
+  "tombol": "Lihat ramalan",
+  "wa_nomor": "6283877112867",
+  "wa_tampil": "083877112867",
+  "wa_tombol": "Konsultasi via WhatsApp",
+  "wa_pesan": "Halo, saya mau konsultasi ramalan",
+  "catatan": "Hiburan semata, bukan pegangan keputusan penting. Shio dihitung berdasarkan tahun Masehi, dengan perkiraan pergantian tahun di 5 Februari.",
+  "zodiak": {
+    "Capricorn": "Disiplin, ambisius, sabar. Kamu membangun sesuatu pelan-pelan tapi kokoh.",
+    "Aquarius": "Mandiri, unik, visioner. Ide-idemu sering selangkah di depan orang lain.",
+    "Pisces": "Peka, kreatif, penuh empati. Intuisimu tajam, jaga agar tidak mudah terserap emosi orang lain.",
+    "Aries": "Berani, energik, pemimpin alami. Kendalikan sifat tidak sabar.",
+    "Taurus": "Setia, tenang, menyukai kenyamanan. Keras kepala adalah sisi yang perlu dilunakkan.",
+    "Gemini": "Cerdas, luwes, pandai bicara. Fokus akan membawamu jauh.",
+    "Cancer": "Penyayang, protektif, kuat secara emosional. Rumah dan keluarga adalah sumber tenagamu.",
+    "Leo": "Percaya diri, hangat, murah hati. Kamu bersinar saat dihargai.",
+    "Virgo": "Teliti, analitis, suka membantu. Jangan terlalu keras pada diri sendiri.",
+    "Libra": "Adil, diplomatis, cinta keindahan. Belajarlah mengambil keputusan lebih cepat.",
+    "Scorpio": "Intens, gigih, misterius. Kesetiaanmu dalam, begitu pula kepekaanmu.",
+    "Sagittarius": "Optimis, petualang, jujur. Kebebasan adalah napasmu."
+  },
+  "shio": {
+    "Monyet": "Cerdik, lincah, pandai mencari solusi.",
+    "Ayam": "Rajin, teliti, percaya diri.",
+    "Anjing": "Setia, jujur, pelindung orang terdekat.",
+    "Babi": "Dermawan, tulus, menikmati hidup.",
+    "Tikus": "Pintar membaca peluang, hemat, adaptif.",
+    "Kerbau": "Pekerja keras, sabar, dapat diandalkan.",
+    "Macan": "Berani, kharismatik, suka tantangan.",
+    "Kelinci": "Lembut, diplomatis, estetis.",
+    "Naga": "Karismatik, ambisius, penuh energi.",
+    "Ular": "Bijak, intuitif, penuh strategi.",
+    "Kuda": "Bebas, enerjik, suka bersosialisasi.",
+    "Kambing": "Kreatif, lembut, penuh imajinasi."
+  },
+  "angka": {
+    "angka_1": "Pemimpin, mandiri, berani memulai.",
+    "angka_2": "Penengah, peka, pandai bekerja sama.",
+    "angka_3": "Ekspresif, kreatif, menghibur.",
+    "angka_4": "Praktis, stabil, pekerja keras.",
+    "angka_5": "Bebas, adaptif, suka perubahan.",
+    "angka_6": "Pengasuh, bertanggung jawab, penuh kasih.",
+    "angka_7": "Pemikir, spiritual, suka menyendiri.",
+    "angka_8": "Ambisius, kuat dalam bisnis dan materi.",
+    "angka_9": "Dermawan, idealis, jiwa kemanusiaan.",
+    "angka_11": "Master number: intuitif dan inspiratif.",
+    "angka_22": "Master number: pembangun besar, visi nyata."
+  },
+  "hari": {
+    "Minggu": "berwibawa, ingin dihormati",
+    "Senin": "tenang, perasa, sabar",
+    "Selasa": "berani, tegas, cepat marah",
+    "Rabu": "bijak, pandai bicara, luwes",
+    "Kamis": "dermawan, bijaksana, pemimpin",
+    "Jumat": "lembut, menawan, pandai bergaul",
+    "Sabtu": "tabah, pekerja keras, tertutup"
+  },
+  "pasaran": {
+    "Legi": "murah hati, ramah, mudah dekat",
+    "Pahing": "ambisius, tegas, mandiri",
+    "Pon": "pekerja keras, tertutup, tekun",
+    "Wage": "teguh, setia, keras kepala",
+    "Kliwon": "spiritual, karismatik, intuitif"
+  }
+}
